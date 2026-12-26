@@ -1,6 +1,15 @@
 "use client";
 
 import { ArrowIcon } from "@/components/icons";
+import {
+  calculateAge,
+  getToday,
+  parseBirthDate,
+  type Age,
+  type DateEntry,
+} from "@/lib";
+import { useState, type SubmitEvent } from "react";
+import AgeResult from "./age-result";
 import DateField from "./date-field";
 
 const FIELDS = [
@@ -27,10 +36,29 @@ const FIELDS = [
   },
 ];
 
+type BirthDateForm = HTMLFormElement & {
+  elements: Record<keyof DateEntry, HTMLInputElement>;
+};
+
 export default function AgeCalculator() {
+  const [age, setAge] = useState<Age | null>(null);
+
+  function handleSubmit(event: SubmitEvent<BirthDateForm>) {
+    event.preventDefault();
+
+    const { day, month, year } = event.currentTarget.elements;
+    const today = getToday();
+    const birth = parseBirthDate(
+      { day: day.value, month: month.value, year: year.value },
+      today,
+    );
+
+    setAge(birth && calculateAge(birth, today));
+  }
+
   return (
     <div className="@container mx-auto max-w-120 rounded-card rounded-br-sweep-sm bg-white px-6 py-12 md:max-w-210 md:rounded-br-sweep md:p-14 forced-colors:border">
-      <form noValidate onSubmit={(event) => event.preventDefault()}>
+      <form noValidate onSubmit={handleSubmit}>
         <fieldset className="grid grid-cols-3 gap-4 md:grid-cols-[repeat(3,10rem)] md:gap-8 @max-[18.25rem]:gap-2">
           <legend className="sr-only">Date of birth</legend>
           {FIELDS.map((field) => (
@@ -47,6 +75,7 @@ export default function AgeCalculator() {
           </button>
         </div>
       </form>
+      <AgeResult age={age} />
     </div>
   );
 }
