@@ -63,6 +63,26 @@
     var(--font-poppins-italic), ui-sans-serif, system-ui, sans-serif;
 }
 
+@utility v-main {
+  @apply grow px-4 pt-22 pb-12 md:px-6 md:pt-[max(2rem,50dvh-20.375rem)];
+}
+
+@utility v-card {
+  @apply @container mx-auto max-w-120 rounded-card rounded-br-sweep-sm bg-white px-6 py-12 md:max-w-210 md:rounded-br-sweep md:p-14 forced-colors:border;
+}
+
+@utility v-rule {
+  @apply relative flex justify-center before:absolute before:inset-x-0 before:top-8 before:border-t before:border-light-grey md:justify-end md:before:top-1/2;
+}
+
+@utility v-disc {
+  @apply relative grid size-16 place-items-center rounded-full bg-purple text-white motion-safe:transition-[background-color] md:size-24 forced-colors:border;
+}
+
+@utility v-action {
+  @apply relative flex flex-col-reverse items-center gap-3 text-label-sm uppercase md:flex-row md:gap-6 md:bg-white md:pl-6 md:text-label;
+}
+
 @utility v-field {
   @apply block h-13.5 w-full rounded-field border border-light-grey px-3.75 text-input-sm caret-purple hover:border-purple focus-visible:border-purple focus-visible:bg-purple/5 focus-visible:outline-transparent aria-invalid:border-red aria-invalid:caret-red aria-invalid:focus-visible:bg-red/5 aria-invalid:focus-visible:inset-ring aria-invalid:focus-visible:inset-ring-red motion-safe:transition-[background-color,border-color] md:h-18 md:px-5.75 md:text-input @max-[18.25rem]:px-2;
 }

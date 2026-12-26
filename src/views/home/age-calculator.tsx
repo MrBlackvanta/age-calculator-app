@@ -100,7 +100,7 @@ export default function AgeCalculator() {
   }
 
   return (
-    <div className="@container mx-auto max-w-120 rounded-card rounded-br-sweep-sm bg-white px-6 py-12 md:max-w-210 md:rounded-br-sweep md:p-14 forced-colors:border">
+    <div className="v-card">
       <form noValidate onSubmit={handleSubmit}>
         <fieldset className="grid grid-cols-3 gap-4 md:grid-cols-[repeat(3,10rem)] md:gap-8 @max-[18.25rem]:gap-2">
           <legend className="sr-only">Date of birth</legend>
@@ -123,11 +123,11 @@ export default function AgeCalculator() {
             );
           })}
         </fieldset>
-        <div className="relative mt-8 flex justify-center before:absolute before:inset-x-0 before:top-1/2 before:border-t before:border-light-grey md:mt-0 md:justify-end">
+        <div className="v-rule mt-8 md:mt-0">
           <button
             type="submit"
             aria-label="Calculate age"
-            className="relative grid size-16 place-items-center rounded-full bg-purple text-white hover:bg-off-black motion-safe:transition-[background-color] md:size-24 forced-colors:border"
+            className="v-disc hover:bg-off-black"
           >
             <ArrowIcon className="h-6 w-auto md:h-11" />
           </button>

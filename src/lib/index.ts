@@ -1,4 +1,4 @@
-export { calculateAge, type Age } from "./age";
+export { calculateAge, countUnits, type Age } from "./age";
 export {
   invalidParts,
   readBirthDate,

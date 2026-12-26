@@ -1,10 +1,5 @@
-import type { Age, DatePart } from "@/lib";
-
-const UNITS = [
-  { singular: "year", plural: "years" },
-  { singular: "month", plural: "months" },
-  { singular: "day", plural: "days" },
-] as const;
+import { AgeRows } from "@/components/layout";
+import { countUnits, type Age, type DatePart } from "@/lib";
 
 const LIST = new Intl.ListFormat("en-GB");
 
@@ -19,12 +14,9 @@ export default function AgeResult({
   attempt,
   invalidParts,
 }: AgeResultProps) {
-  const rows = UNITS.map(({ singular, plural }) => {
-    const count = age?.[plural];
-    return { unit: plural, count, label: count === 1 ? singular : plural };
-  });
+  const counts = countUnits(age).map(({ count, label }) => `${count} ${label}`);
   const announcement = age
-    ? `Age: ${LIST.format(rows.map(({ count, label }) => `${count} ${label}`))}`
+    ? `Age: ${LIST.format(counts)}`
     : `Not calculated. Check the ${LIST.format(invalidParts)}.`;
 
   return (
@@ -32,17 +24,7 @@ export default function AgeResult({
       <output className="sr-only">
         {attempt > 0 && <span key={attempt}>{announcement}</span>}
       </output>
-      <div
-        aria-hidden="true"
-        className="mt-8 font-italic text-age-sm whitespace-nowrap italic md:mt-0 md:text-age"
-      >
-        {rows.map(({ unit, count, label }) => (
-          <p key={unit} className="flex gap-2.5 md:gap-2.75">
-            <span className="text-purple">{count ?? "- -"}</span>
-            {label}
-          </p>
-        ))}
-      </div>
+      <AgeRows age={age} />
     </>
   );
 }
