@@ -60,6 +60,10 @@
     var(--font-poppins-italic), ui-sans-serif, system-ui, sans-serif;
 }
 
+@utility v-field {
+  @apply block h-13.5 w-full rounded-field border border-light-grey px-3.75 text-input-sm caret-purple hover:border-purple focus-visible:border-purple focus-visible:bg-purple/5 focus-visible:outline-transparent motion-safe:transition-[background-color,border-color] md:h-18 md:px-5.75 md:text-input @max-[18.25rem]:px-2;
+}
+
 @layer base {
   html {
     @apply overflow-y-scroll;
