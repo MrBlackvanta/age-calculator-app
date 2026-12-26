@@ -29,14 +29,16 @@ export default function DateField({
         className="mt-1 v-field md:mt-2"
         {...props}
       />
-      {hasErrorRow && (
-        <p
-          id={`${id}-error`}
-          className="mt-1 min-h-8 font-italic text-note-sm text-red italic md:mt-2 md:min-h-5.25 md:text-note"
-        >
-          {error}
-        </p>
-      )}
+      <div data-open={hasErrorRow || undefined} className="v-error-row">
+        <div className="overflow-hidden">
+          <p
+            id={`${id}-error`}
+            className="mt-1 min-h-8 font-italic text-note-sm text-red italic md:mt-2 md:min-h-5.25 md:text-note"
+          >
+            {error}
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

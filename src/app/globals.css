@@ -55,12 +55,36 @@
   --radius-sweep-sm: 6.25rem;
 
   --shadow-*: initial;
+
+  --ease-*: initial;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-italic:
     var(--font-poppins-italic), ui-sans-serif, system-ui, sans-serif;
+}
+
+@property --count {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+
+@utility v-count {
+  &:not([data-empty]) {
+    counter-reset: count var(--count);
+
+    &::before {
+      position: absolute;
+      content: counter(count);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: --count 350ms var(--ease-settle) 50ms;
+    }
+  }
 }
 
 @utility v-main {
@@ -83,8 +107,18 @@
   @apply relative flex flex-col-reverse items-center gap-3 text-label-sm uppercase md:flex-row md:gap-6 md:bg-white md:pl-6 md:text-label;
 }
 
+@utility v-error-row {
+  @apply grid grid-rows-[0fr] data-open:grid-rows-[1fr];
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:not([data-open]) {
+      transition: grid-template-rows 200ms var(--ease-settle);
+    }
+  }
+}
+
 @utility v-field {
-  @apply block h-13.5 w-full rounded-field border border-light-grey px-3.75 text-input-sm caret-purple hover:border-purple focus-visible:border-purple focus-visible:bg-purple/5 focus-visible:outline-transparent aria-invalid:border-red aria-invalid:caret-red aria-invalid:focus-visible:bg-red/5 aria-invalid:focus-visible:inset-ring aria-invalid:focus-visible:inset-ring-red motion-safe:transition-[background-color,border-color] md:h-18 md:px-5.75 md:text-input @max-[18.25rem]:px-2;
+  @apply block h-13.5 w-full rounded-field border border-light-grey px-3.75 text-input-sm caret-purple hover:border-purple focus-visible:border-purple focus-visible:bg-purple/5 focus-visible:outline-transparent aria-invalid:border-red aria-invalid:caret-red aria-invalid:focus-visible:bg-red/5 aria-invalid:focus-visible:inset-ring aria-invalid:focus-visible:inset-ring-red motion-safe:not-aria-invalid:transition-[background-color,border-color] md:h-18 md:px-5.75 md:text-input @max-[18.25rem]:px-2;
 }
 
 @layer base {

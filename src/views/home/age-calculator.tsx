@@ -11,10 +11,11 @@ import {
   type DateErrors,
   type DatePart,
 } from "@/lib";
-import { useState, type SubmitEvent } from "react";
+import { useRef, useState, type SubmitEvent } from "react";
 import { flushSync } from "react-dom";
 import AgeResult from "./age-result";
 import DateField from "./date-field";
+import { prepareRowMotion } from "./row-motion";
 
 const FIELDS = [
   {
@@ -60,6 +61,7 @@ const NOT_SENT: Submission = {
 
 export default function AgeCalculator() {
   const [submission, setSubmission] = useState(NOT_SENT);
+  const rowsRef = useRef<HTMLDivElement>(null);
   const { attempt, age, errors, edited } = submission;
   const dateError = edited.length === 0 ? errors?.date : undefined;
 
@@ -77,6 +79,8 @@ export default function AgeCalculator() {
       today,
     );
 
+    const playRowMotion = prepareRowMotion(rowsRef.current!);
+
     flushSync(() =>
       setSubmission({
         attempt: attempt + 1,
@@ -85,6 +89,8 @@ export default function AgeCalculator() {
         edited: [],
       }),
     );
+
+    playRowMotion();
 
     const [firstInvalid] = invalidParts(reading.errors);
     if (firstInvalid) {
@@ -137,6 +143,7 @@ export default function AgeCalculator() {
         age={age}
         attempt={attempt}
         invalidParts={invalidParts(errors)}
+        rowsRef={rowsRef}
       />
     </div>
   );

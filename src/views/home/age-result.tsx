@@ -7,12 +7,14 @@ type AgeResultProps = {
   age: Age | null;
   attempt: number;
   invalidParts: DatePart[];
+  rowsRef: React.Ref<HTMLDivElement>;
 };
 
 export default function AgeResult({
   age,
   attempt,
   invalidParts,
+  rowsRef,
 }: AgeResultProps) {
   const counts = countUnits(age).map(({ count, label }) => `${count} ${label}`);
   const announcement = age
@@ -24,7 +26,7 @@ export default function AgeResult({
       <output className="sr-only">
         {attempt > 0 && <span key={attempt}>{announcement}</span>}
       </output>
-      <AgeRows age={age} />
+      <AgeRows ref={rowsRef} age={age} />
     </>
   );
 }
