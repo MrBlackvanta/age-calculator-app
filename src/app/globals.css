@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@source not "../../*.md";
+@source not "../../lint";
+@source not "../**/*.test.ts";
+@source not "../**/*.test.tsx";
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-purple: #854dff;
+  --color-off-white: #f0f0f0;
+  --color-off-black: #151515;
+
+  --text-*: initial;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.3125rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-italic:
+    var(--font-poppins-italic), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    @apply overflow-y-scroll;
+  }
+
+  body {
+    @apply bg-off-white font-bold text-off-black;
+  }
+
+  button:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-purple;
+  }
+}
