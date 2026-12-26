@@ -7,13 +7,51 @@
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
-  --color-purple: #854dff;
   --color-off-white: #f0f0f0;
+  --color-light-grey: #dcdcdc;
+  --color-smokey-grey: #716f6f;
   --color-off-black: #151515;
+  --color-purple: #854dff;
+  --color-red: #df323b;
 
   --text-*: initial;
-  --text-caption: 0.875rem;
-  --text-caption--line-height: 1.3125rem;
+  --text-age: 6.5rem;
+  --text-age--line-height: 7.125rem;
+  --text-age--letter-spacing: -0.02em;
+  --text-age--font-weight: 800;
+
+  --text-age-sm: min(3.5rem, 15vw);
+  --text-age-sm--line-height: 1.1;
+  --text-age-sm--letter-spacing: -0.02em;
+  --text-age-sm--font-weight: 800;
+
+  --text-input: 2rem;
+  --text-input--letter-spacing: 0.01em;
+  --text-input--font-weight: 700;
+
+  --text-input-sm: 1.25rem;
+  --text-input-sm--letter-spacing: 0.01em;
+  --text-input-sm--font-weight: 700;
+
+  --text-label: 0.875rem;
+  --text-label--letter-spacing: 0.25em;
+  --text-label--font-weight: 700;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--letter-spacing: 0.25em;
+  --text-label-sm--font-weight: 700;
+
+  --text-note: 0.875rem;
+
+  --tracking-*: initial;
+
+  --radius-*: initial;
+  --radius-field: 0.5rem;
+  --radius-card: 1.5rem;
+  --radius-sweep: 12.5rem;
+  --radius-sweep-sm: 6.25rem;
+
+  --shadow-*: initial;
 }
 
 @theme inline {
@@ -28,7 +66,7 @@
   }
 
   body {
-    @apply bg-off-white font-bold text-off-black;
+    @apply bg-off-white text-off-black;
   }
 
   button:not(:disabled) {
