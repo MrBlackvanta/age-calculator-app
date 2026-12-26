@@ -1,5 +1,5 @@
-import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { enterDate, sendDate } from "@/test/date-form";
+import { render, screen } from "@testing-library/react";
 import {
   afterEach,
   beforeEach,
@@ -9,25 +9,6 @@ import {
   vi,
 } from "vite-plus/test";
 import AgeCalculator from "./age-calculator";
-
-async function enter(...parts: string[]) {
-  const user = userEvent.setup();
-  const fields = within(
-    screen.getByRole("group", { name: "Date of birth" }),
-  ).getAllByRole("textbox");
-
-  for (const [index, field] of fields.entries()) {
-    await user.clear(field);
-    if (parts[index]) await user.type(field, parts[index]);
-  }
-
-  return user;
-}
-
-async function submit(...parts: string[]) {
-  const user = await enter(...parts);
-  await user.click(screen.getByRole("button", { name: "Calculate age" }));
-}
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
@@ -50,7 +31,7 @@ describe("AgeCalculator result", () => {
   it("shows the age and announces it as one sentence", async () => {
     render(<AgeCalculator />);
 
-    await submit("24", "09", "1984");
+    await sendDate("24", "09", "1984");
 
     expect(screen.getByText("38")).toBeVisible();
     expect(screen.getByText("3")).toBeVisible();
@@ -63,7 +44,7 @@ describe("AgeCalculator result", () => {
   it("calculates on Enter from any field", async () => {
     render(<AgeCalculator />);
 
-    const user = await enter("24", "09", "1984");
+    const user = await enterDate("24", "09", "1984");
     await user.click(screen.getByRole("textbox", { name: "Day" }));
     await user.keyboard("{Enter}");
 
@@ -73,7 +54,7 @@ describe("AgeCalculator result", () => {
   it("says one year, one month and one day in the singular", async () => {
     render(<AgeCalculator />);
 
-    await submit("18", "12", "2021");
+    await sendDate("18", "12", "2021");
 
     expect(screen.getByRole("status")).toHaveTextContent(
       "Age: 1 year, 1 month and 1 day",
@@ -86,7 +67,7 @@ describe("AgeCalculator result", () => {
   it("counts someone born today as zero instead of leaving the dashes", async () => {
     render(<AgeCalculator />);
 
-    await submit("19", "01", "2023");
+    await sendDate("19", "01", "2023");
 
     expect(screen.getByRole("status")).toHaveTextContent(
       "Age: 0 years, 0 months and 0 days",
@@ -97,8 +78,8 @@ describe("AgeCalculator result", () => {
   it("keeps the last age while a new date is typed, then replaces it", async () => {
     render(<AgeCalculator />);
 
-    await submit("24", "09", "1984");
-    const user = await enter("19", "01", "2000");
+    await sendDate("24", "09", "1984");
+    const user = await enterDate("19", "01", "2000");
     expect(screen.getByRole("status")).toHaveTextContent("Age: 38 years");
 
     await user.keyboard("{Enter}");
@@ -110,11 +91,11 @@ describe("AgeCalculator result", () => {
   it("drops the old age when the next date does not exist", async () => {
     render(<AgeCalculator />);
 
-    await submit("24", "09", "1984");
-    await submit("31", "04", "1991");
+    await sendDate("24", "09", "1984");
+    await sendDate("31", "04", "1991");
 
     expect(screen.getAllByText("- -")).toHaveLength(3);
-    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+    expect(screen.getByRole("status")).not.toHaveTextContent("Age");
   });
 
   it("goes by the visitor's own calendar day, not the one in UTC", async () => {
@@ -122,7 +103,7 @@ describe("AgeCalculator result", () => {
     vi.setSystemTime("2023-01-18T22:30:00Z");
     render(<AgeCalculator />);
 
-    await submit("19", "01", "2023");
+    await sendDate("19", "01", "2023");
 
     expect(screen.getByRole("status")).toHaveTextContent("Age: 0 years");
   });
@@ -131,7 +112,7 @@ describe("AgeCalculator result", () => {
     render(<AgeCalculator />);
     vi.setSystemTime(new Date(2023, 0, 20, 12));
 
-    await submit("20", "01", "2022");
+    await sendDate("20", "01", "2022");
 
     expect(screen.getByRole("status")).toHaveTextContent(
       "Age: 1 year, 0 months and 0 days",

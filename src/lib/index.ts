@@ -1,3 +1,9 @@
 export { calculateAge, type Age } from "./age";
-export { parseBirthDate, type DateEntry } from "./birth-date";
+export {
+  invalidParts,
+  readBirthDate,
+  type DateEntry,
+  type DateErrors,
+  type DatePart,
+} from "./birth-date";
 export { getToday, type CalendarDate } from "./calendar";

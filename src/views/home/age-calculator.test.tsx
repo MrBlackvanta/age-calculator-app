@@ -1,14 +1,9 @@
-import { render, screen, within } from "@testing-library/react";
+import { dateFields } from "@/test/date-form";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vite-plus/test";
 import AgeCalculator from "./age-calculator";
-
-function dateFields() {
-  return within(
-    screen.getByRole("group", { name: "Date of birth" }),
-  ).getAllByRole("textbox");
-}
 
 describe("AgeCalculator form", () => {
   it("asks for the day, month and year as one named group, in that order", () => {

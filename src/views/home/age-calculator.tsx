@@ -4,11 +4,15 @@ import { ArrowIcon } from "@/components/icons";
 import {
   calculateAge,
   getToday,
-  parseBirthDate,
+  invalidParts,
+  readBirthDate,
   type Age,
   type DateEntry,
+  type DateErrors,
+  type DatePart,
 } from "@/lib";
 import { useState, type SubmitEvent } from "react";
+import { flushSync } from "react-dom";
 import AgeResult from "./age-result";
 import DateField from "./date-field";
 
@@ -34,26 +38,65 @@ const FIELDS = [
     maxLength: 4,
     autoComplete: "bday-year",
   },
-];
+] as const;
 
 type BirthDateForm = HTMLFormElement & {
   elements: Record<keyof DateEntry, HTMLInputElement>;
 };
 
+type Submission = {
+  attempt: number;
+  age: Age | null;
+  errors: DateErrors | null;
+  edited: DatePart[];
+};
+
+const NOT_SENT: Submission = {
+  attempt: 0,
+  age: null,
+  errors: null,
+  edited: [],
+};
+
 export default function AgeCalculator() {
-  const [age, setAge] = useState<Age | null>(null);
+  const [submission, setSubmission] = useState(NOT_SENT);
+  const { attempt, age, errors, edited } = submission;
+  const dateError = edited.length === 0 ? errors?.date : undefined;
 
   function handleSubmit(event: SubmitEvent<BirthDateForm>) {
     event.preventDefault();
 
-    const { day, month, year } = event.currentTarget.elements;
+    const { elements } = event.currentTarget;
     const today = getToday();
-    const birth = parseBirthDate(
-      { day: day.value, month: month.value, year: year.value },
+    const reading = readBirthDate(
+      {
+        day: elements.day.value,
+        month: elements.month.value,
+        year: elements.year.value,
+      },
       today,
     );
 
-    setAge(birth && calculateAge(birth, today));
+    flushSync(() =>
+      setSubmission({
+        attempt: attempt + 1,
+        age: reading.birth && calculateAge(reading.birth, today),
+        errors: reading.errors,
+        edited: [],
+      }),
+    );
+
+    const [firstInvalid] = invalidParts(reading.errors);
+    if (firstInvalid) {
+      elements[firstInvalid].focus();
+      elements[firstInvalid].select();
+    }
+  }
+
+  function handleEdit(part: DatePart) {
+    if (errors && !edited.includes(part)) {
+      setSubmission({ ...submission, edited: [...edited, part] });
+    }
   }
 
   return (
@@ -61,9 +104,24 @@ export default function AgeCalculator() {
       <form noValidate onSubmit={handleSubmit}>
         <fieldset className="grid grid-cols-3 gap-4 md:grid-cols-[repeat(3,10rem)] md:gap-8 @max-[18.25rem]:gap-2">
           <legend className="sr-only">Date of birth</legend>
-          {FIELDS.map((field) => (
-            <DateField key={field.id} {...field} />
-          ))}
+          {FIELDS.map(({ id, ...field }) => {
+            const ownError = edited.includes(id) ? undefined : errors?.[id];
+            const error = dateError ?? ownError;
+            const errorHolder = dateError ? "day" : id;
+
+            return (
+              <DateField
+                key={id}
+                id={id}
+                {...field}
+                error={errorHolder === id ? error : undefined}
+                hasErrorRow={errors !== null}
+                aria-invalid={error ? true : undefined}
+                aria-describedby={error && `${errorHolder}-error`}
+                onChange={() => handleEdit(id)}
+              />
+            );
+          })}
         </fieldset>
         <div className="relative mt-8 flex justify-center before:absolute before:inset-x-0 before:top-1/2 before:border-t before:border-light-grey md:mt-0 md:justify-end">
           <button
@@ -75,7 +133,11 @@ export default function AgeCalculator() {
           </button>
         </div>
       </form>
-      <AgeResult age={age} />
+      <AgeResult
+        age={age}
+        attempt={attempt}
+        invalidParts={invalidParts(errors)}
+      />
     </div>
   );
 }

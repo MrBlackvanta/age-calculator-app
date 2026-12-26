@@ -1,4 +1,4 @@
-import type { Age } from "@/lib";
+import type { Age, DatePart } from "@/lib";
 
 const UNITS = [
   { singular: "year", plural: "years" },
@@ -6,19 +6,31 @@ const UNITS = [
   { singular: "day", plural: "days" },
 ] as const;
 
-export default function AgeResult({ age }: { age: Age | null }) {
+const LIST = new Intl.ListFormat("en-GB");
+
+type AgeResultProps = {
+  age: Age | null;
+  attempt: number;
+  invalidParts: DatePart[];
+};
+
+export default function AgeResult({
+  age,
+  attempt,
+  invalidParts,
+}: AgeResultProps) {
   const rows = UNITS.map(({ singular, plural }) => {
     const count = age?.[plural];
     return { unit: plural, count, label: count === 1 ? singular : plural };
   });
-  const [years, months, days] = rows.map(
-    ({ count, label }) => `${count} ${label}`,
-  );
+  const announcement = age
+    ? `Age: ${LIST.format(rows.map(({ count, label }) => `${count} ${label}`))}`
+    : `Not calculated. Check the ${LIST.format(invalidParts)}.`;
 
   return (
     <>
       <output className="sr-only">
-        {age && `Age: ${years}, ${months} and ${days}`}
+        {attempt > 0 && <span key={attempt}>{announcement}</span>}
       </output>
       <div
         aria-hidden="true"

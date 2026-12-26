@@ -43,6 +43,9 @@
 
   --text-note: 0.875rem;
 
+  --text-note-sm: 0.75rem;
+  --text-note-sm--line-height: 1rem;
+
   --tracking-*: initial;
 
   --radius-*: initial;
@@ -61,7 +64,7 @@
 }
 
 @utility v-field {
-  @apply block h-13.5 w-full rounded-field border border-light-grey px-3.75 text-input-sm caret-purple hover:border-purple focus-visible:border-purple focus-visible:bg-purple/5 focus-visible:outline-transparent motion-safe:transition-[background-color,border-color] md:h-18 md:px-5.75 md:text-input @max-[18.25rem]:px-2;
+  @apply block h-13.5 w-full rounded-field border border-light-grey px-3.75 text-input-sm caret-purple hover:border-purple focus-visible:border-purple focus-visible:bg-purple/5 focus-visible:outline-transparent aria-invalid:border-red aria-invalid:caret-red aria-invalid:focus-visible:bg-red/5 aria-invalid:focus-visible:inset-ring aria-invalid:focus-visible:inset-ring-red motion-safe:transition-[background-color,border-color] md:h-18 md:px-5.75 md:text-input @max-[18.25rem]:px-2;
 }
 
 @layer base {
